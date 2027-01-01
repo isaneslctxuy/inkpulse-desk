@@ -1,0 +1,9 @@
+{
+  "name": "inkpulse-desk",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "InkPulse Desk (墨衡) — Guofeng Five-Color Xuan-Paper focus sanctuary with real-time WebGL ink-wash diffusion, 24 Solar Terms, and pure Web Audio procedural Eastern soundscapes.",
+  "scripts": {
+    "test": "node --test tests/inkpulse.test.js"
+  }
+}
