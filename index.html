@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨衡 · InkPulse Desk — 水墨宣纸专注终端与程序化东方声景</title>
+  <meta name="description" content="A calm Guofeng Xuan-paper focus terminal with real-time WebGL ink-wash diffusion, 24 Solar Terms phenology, and pure Web Audio procedural rain, wind, brook, and bronze bell soundscapes." />
+  <link rel="stylesheet" href="./design-system/tokens.css" />
+  <link rel="stylesheet" href="./design-system/ornaments.css" />
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body class="gf-page" data-gf-theme="moyun">
+  <div class="shell" id="appShell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="gf-seal-baiwen">墨衡</span>
+        <div>
+          <div class="brand-title" id="brandTitle">墨衡 · InkPulse Desk</div>
+          <div class="brand-sub gf-muted" id="solarLine">冬至 · 蚯蚓结 · 麋角解 · 水泉动</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="theme-pills" id="themePills" role="group" aria-label="Mineral Theme">
+          <button class="t-pill active" data-theme="moyun" type="button">墨韵</button>
+          <button class="t-pill" data-theme="qinglv" type="button">青绿 <span class="pro-dot">Pro</span></button>
+          <button class="t-pill" data-theme="dunhuang" type="button">敦煌 <span class="pro-dot">Pro</span></button>
+          <button class="t-pill" data-theme="qingci" type="button">青瓷 <span class="pro-dot">Pro</span></button>
+        </div>
+        <button class="gf-btn gf-btn--ghost" id="btnZen" type="button" title="Shortcut: F">禅定全屏</button>
+        <button class="gf-btn gf-btn--ghost" id="btnLang" type="button">EN</button>
+        <button class="gf-btn gf-btn--ghost" id="btnActivate" type="button">激活授权码</button>
+        <a class="gf-btn gf-btn--primary" id="btnUpgrade" href="https://www.creem.io/product/prod_7mVLGMjv2BEuP2lBUdcS1G" target="_blank" rel="noopener">解锁 Pro · $19</a>
+      </div>
+    </header>
+
+    <main class="desk gf-song-frame">
+      <!-- Left: Living Ink-Wash Canvas + Meditative Clock -->
+      <section class="sanctuary-col">
+        <div class="canvas-stage gf-corner-brackets">
+          <canvas id="inkCanvas" aria-label="Procedural Ink-Wash Diffusion Canvas"></canvas>
+
+          <div class="canvas-overlay">
+            <div class="overlay-top">
+              <span class="gf-tag" id="stateTag">静候起香</span>
+              <span class="gf-seal-zhuwen" id="seasonSeal">冬至</span>
+            </div>
+
+            <div class="clock-center">
+              <div class="clock-digits gf-num" id="clockDisplay">25:00</div>
+              <input class="intention-input" id="taskInput" type="text" maxlength="40" value="深度静心与构建" aria-label="Focus intention" />
+              <div class="poem-caption gf-muted" id="solarPoem">长夜尽头，井底先动了一缕活水。</div>
+            </div>
+
+            <div class="controls-bar">
+              <button class="gf-btn gf-btn--primary btn-start" id="btnToggle" type="button">起香专注</button>
+              <button class="gf-btn gf-btn--ghost" id="btnReset" type="button">归零</button>
+              <button class="gf-btn gf-btn--ghost" id="btnBell" type="button" title="Shortcut: B">鸣磬</button>
+              <button class="gf-btn gf-btn--ghost" id="btnMute" type="button" title="Shortcut: M">声景开</button>
+              <button class="gf-btn gf-btn--ghost zen-only" id="btnExitZen" type="button">退禅 (Esc)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="preset-strip">
+          <div class="preset-group" id="durationGroup"></div>
+          <div class="shortcut-hint gf-muted gf-num" id="shortcutHint">Space 起歇 · B 鸣磬 · M 静音 · F 禅定</div>
+        </div>
+      </section>
+
+      <!-- Center: Song Woodblock Banxin Spine -->
+      <aside class="gf-banxin" aria-hidden="true">
+        <span class="gf-banxin-trunk"></span>
+        <span id="fishtailTop"></span>
+        <span class="gf-banxin-label">墨衡专注录</span>
+        <span id="fishtailBottom"></span>
+        <span class="gf-banxin-trunk"></span>
+      </aside>
+
+      <!-- Right: Procedural DSP Soundscape Mixer + 12-Week Ink Chronicle -->
+      <aside class="side-col">
+        <section class="panel-block">
+          <div class="block-hd">
+            <h2 class="block-title" id="soundTitle">程序化东方声景（纯 DSP 零下载）</h2>
+            <span class="gf-muted gf-num" style="font-size:11px;">WEB AUDIO</span>
+          </div>
+          <div class="mixer-list" id="mixerList"></div>
+        </section>
+
+        <hr class="gf-divider-hairline" style="margin: 18px 0;" />
+
+        <section class="panel-block">
+          <div class="block-hd">
+            <h2 class="block-title" id="ledgerTitle">功课印谱（84 日热力）</h2>
+            <span class="gf-muted gf-num" id="renderModeBadge" style="font-size:11px;">WEBGL</span>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-cell">
+              <div class="kpi-k gf-muted" id="kpiTodayLbl">今日分钟</div>
+              <div class="kpi-v gf-num" id="kpiToday">0</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-k gf-muted" id="kpiStreakLbl">连续修习</div>
+              <div class="kpi-v gf-num accent-num" id="kpiStreak">0</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-k gf-muted" id="kpiTotalLbl">累计功课</div>
+              <div class="kpi-v gf-num" id="kpiTotal">0</div>
+            </div>
+          </div>
+
+          <div class="heatmap-grid" id="heatmapGrid" aria-label="12-Week Focus Heatmap"></div>
+
+          <div class="export-row">
+            <button class="gf-btn gf-btn--ghost" id="btnExportSvg" type="button">导出功课卡 (SVG)</button>
+            <button class="gf-btn gf-btn--ghost" id="btnExportPng" type="button">4K 图卡 (Pro)</button>
+            <button class="gf-btn gf-btn--ghost" id="btnExportCsv" type="button">CSV 备份</button>
+          </div>
+        </section>
+
+        <div class="colophon-row">
+          <span class="gf-muted" style="font-size:12px;">墨分五色 · 器物有度</span>
+          <span id="cornerSealHost"></span>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="foot gf-muted">
+      <span id="privacyNote">100% 本地离线运算 · 零音频外链 · 零账号追踪 · 仅激活授权码时联网。</span>
+      <span>Crismon Studio · <a href="https://citeready.crismon.studio/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="https://citeready.crismon.studio/refund" target="_blank" rel="noopener">Refund</a></span>
+    </footer>
+  </div>
+
+  <!-- Creem License Activation Modal -->
+  <div class="modal-mask" id="licenseModal" hidden>
+    <div class="modal-card gf-song-frame" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 class="gf-heading" id="modalTitle">激活 InkPulse Pro 永久授权码</h2>
+        <button class="gf-btn gf-btn--ghost" id="btnCloseModal" type="button" style="height:28px;padding:0 10px;">关闭</button>
+      </div>
+      <p class="gf-muted" id="modalDesc" style="margin:10px 0 14px;">一次买断 $19，永久解锁松风/竹溪程序化混音、50/90 分钟闭关时长、一纸四彩全矿彩主题、无水印 4K 功课印谱导出与 CSV 备份。</p>
+      <input class="gf-input gf-num" id="keyInput" type="text" placeholder="粘贴您的 Creem License Key..." autocomplete="off" />
+      <div class="modal-msg" id="modalMsg"></div>
+      <div class="modal-actions">
+        <a class="gf-btn gf-btn--ghost" id="modalBuyLink" href="https://www.creem.io/product/prod_7mVLGMjv2BEuP2lBUdcS1G" target="_blank" rel="noopener">前往 Creem 购买 ($19) ↗</a>
+        <button class="gf-btn gf-btn--primary" id="btnVerifyKey" type="button">立即验证</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
